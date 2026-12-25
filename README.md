@@ -1,101 +1,28 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=2" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=2" />
-    <img alt="Nguyen Van Nhi — AI Systems & Production ML Engineer" src="./assets/hero-dark.svg?v=2" width="100%" />
-  </picture>
-</div>
+### Nguyen Van Nhi
 
-<p align="center">
-  <a href="mailto:nguyenvannhi224@gmail.com">
-    <img src="https://img.shields.io/badge/Email-nguyenvannhi224%40gmail.com-0F172A?style=flat-square&logo=gmail&logoColor=38BDF8" alt="Email" />
-  </a>
-  <a href="#featured-systems">
-    <img src="https://img.shields.io/badge/Flagship-4_Production_Systems-0F172A?style=flat-square&logo=github&logoColor=A5B4FC" alt="Flagship Systems" />
-  </a>
-  <a href="#production-ai-engineering-track">
-    <img src="https://img.shields.io/badge/Track-28--Day_AI_Systems_Labs-0F172A?style=flat-square&logo=bookstack&logoColor=34D399" alt="28-Day AI Systems Track" />
-  </a>
-</p>
+AI & Machine Learning Engineer based in Vietnam.
+I build LLM agent systems, hybrid search engines, and explainable ML pipelines, mostly in Python.
+
+<samp>
+<a href="mailto:nguyenvannhi224@gmail.com">email</a> ·
+<a href="https://github.com/nguyenvannhi242?tab=repositories">repositories</a>
+</samp>
 
 ---
 
-### Overview
+### Selected Work
 
-I design and ship **end-to-end AI systems built for production reliability** — from CDC lakehouse pipelines and hybrid search engines to multi-agent platforms with policy enforcement, sandboxing, and full SRE observability.
+- **[Enterprise Internal Data Assistant](https://github.com/nguyenvannhi242/K5-Track2-DAY28-NguyenVanNhi-Capstone-Lab)** — Solo 22-container internal data assistant combining a CDC lakehouse (PostgreSQL, Debezium, Kafka, Delta/MinIO, Airflow, 26 ODCS checks) with a LangGraph + FastAPI agent, 2-layer JWT RBAC, LiteLLM gateway, three MCP servers, A2A delegation, network-isolated code sandboxing, and Prometheus/Grafana/Langfuse observability.
+- **[AI-Generated C++ Code Detection](https://github.com/nguyenvannhi242/LVTN-Main)** — Undergraduate thesis and research project combining a 10-fold GraphCodeBERT ensemble with a 32-feature LightGBM stylometry model (`α = 0.50`) and SHAP explanations. Reached 95.9% accuracy (0.959 Macro-F1) in-distribution and 88.0% OOD detection at 98.0% human specificity across ~40k files from 10 LLMs after domain adaptation, served with FastAPI, Django, Celery, and PostgreSQL.
+- **[DeepSuggest v2.0](https://github.com/nguyenvannhi242/TTTN-DeepSuggest-ElasticSearch)** — Vietnamese e-commerce hybrid search and content-based recommendation engine on Elasticsearch 8.11 (custom Vietnamese BM25 analyzer + HNSW kNN + RRF/linear fusion + optional BGE cross-encoder) with a natural-language price parser immune to hardware specs. Evaluated on 60 Vietnamese queries: 0.877 P@5, 0.914 MRR@5, 100% price compliance, 36ms p50 latency.
+- **[DevDocs RAG](https://github.com/nguyenvannhi242/Retrieval-Augmented-Generation)** — Local bilingual (VI/EN) RAG system for FastAPI documentation using BGE-small embeddings, ChromaDB, and Ollama (`gemma2:2b`) with `[S1]` citation validation and refusal guardrails (85.7% Recall@5, 90.0% out-of-scope refusal, sub-1s local GPU latency).
 
-> **Engineering focus:** Measurable retrieval & model quality (`nDCG`, `MRR`, `Macro-F1`, `OOD TNR`), security-by-default agent execution (`JWT RBAC`, `MCP`, `OPA`, isolated sandboxes), and reproducible evaluation harnesses instead of prototype-only notebooks.
+### Systems Architecture Labs
 
----
-
-### Featured Systems
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/nguyenvannhi242/K5-Track2-DAY28-NguyenVanNhi-Capstone-Lab">Enterprise Internal Data Assistant</a></h4>
-      <sub><b>Solo End-to-End AI Platform · 22-Container Stack</b></sub>
-      <br /><br />
-      <ul>
-        <li><b>CDC Lakehouse:</b> <code>PostgreSQL → Debezium → Kafka (KRaft) → Bronze/Silver/Gold</code> on Delta/MinIO + Airflow with <b>26 ODCS quality checks</b>.</li>
-        <li><b>Secure Agent Runtime:</b> <code>FastAPI + LangGraph</code> (PostgresSaver, HITL, 2-layer JWT RBAC), <code>LiteLLM</code> gateway, 3 JWT-verified <code>MCP</code> servers, <code>A2A</code> research agent, and network-isolated <code>sandbox-runner</code>.</li>
-        <li><b>Observability:</b> <code>Prometheus</code> (10/10 targets, 8 SLO rules), <code>Grafana</code> (15 panels), <code>Langfuse v3</code> + ClickHouse/Redis.</li>
-      </ul>
-      <code>LangGraph</code> <code>MCP/A2A</code> <code>LiteLLM</code> <code>Kafka</code> <code>Delta Lake</code> <code>Qdrant</code> <code>Prometheus</code> <code>Langfuse</code>
-    </td>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/nguyenvannhi242/LVTN-Main">Explainable AI C++ Code Detection</a></h4>
-      <sub><b>Undergraduate Thesis &amp; Scientific Research · Hybrid DL + XAI</b></sub>
-      <br /><br />
-      <ul>
-        <li><b>Hybrid Architecture:</b> 10-Fold LOGO <code>GraphCodeBERT</code> ensemble fused with a 32-feature stylometry/OOP <code>LightGBM</code> branch (optimal routing <code>α = 0.50</code>) + <code>SHAP</code> evidence reports.</li>
-        <li><b>Verified Benchmarks:</b> <b>95.90% Accuracy / 0.9590 Macro-F1</b> (ID Basic + OOP C++). After domain adaptation across ~40k files from 10 LLMs (CodeMirage): <b>88.01% OOD C++ detection</b> at <b>98.00% Human TNR</b>.</li>
-        <li><b>MLOps Stack:</b> <code>FastAPI</code> SSE serving, <code>Django 5</code> dashboard, <code>Celery</code>, <code>Redis/Redpanda</code>, <code>PostgreSQL 16</code>, <code>DagsHub S3</code>.</li>
-      </ul>
-      <code>PyTorch</code> <code>GraphCodeBERT</code> <code>LightGBM</code> <code>SHAP</code> <code>FastAPI</code> <code>Django</code> <code>Docker</code>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/nguyenvannhi242/TTTN-DeepSuggest-ElasticSearch">DeepSuggest v2.0 — Hybrid Search &amp; RecSys</a></h4>
-      <sub><b>Vietnamese E-Commerce Search Engine · Elasticsearch 8.11</b></sub>
-      <br /><br />
-      <ul>
-        <li><b>True Hybrid Search:</b> Custom Vietnamese <code>BM25</code> analyzer (asciifolding + tech synonyms) + <code>HNSW kNN</code> dense retrieval, fused via <b>RRF / Weighted Linear</b> + optional <code>BGE-reranker-v2-m3</code> &amp; MMR recommendations.</li>
-        <li><b>NLP Price Parser:</b> 4-tier Vietnamese price-range extraction immune to hardware specs (<code>iPhone 15</code>, <code>RTX 4060</code>, <code>65W</code>) + semantic-only MD5 embedding cache.</li>
-        <li><b>IR Ablation (60 queries):</b> <b>P@5 0.8767</b>, <b>MRR@5 0.9139</b>, <b>100% Price Compliance</b>, <b>36.2ms p50</b>, <b>50%</b> reduction in vector collapse.</li>
-      </ul>
-      <code>Elasticsearch 8</code> <code>FastAPI</code> <code>PhoBERT</code> <code>PyTorch</code> <code>RRF</code> <code>Cross-Encoder</code> <code>Docker</code>
-    </td>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/nguyenvannhi242/Retrieval-Augmented-Generation">DevDocs RAG — Grounded Technical Q&amp;A</a></h4>
-      <sub><b>Bilingual (VI/EN) Citation-Grounded Local RAG</b></sub>
-      <br /><br />
-      <ul>
-        <li><b>Pipeline:</b> Markdown-aware chunking (<code>chunk_size=750</code>), <code>BGE-small-en-v1.5</code> embeddings on <code>ChromaDB</code>, local <code>Ollama (gemma2:2b)</code> inference for full data privacy.</li>
-        <li><b>Reliability Guardrails:</b> Inline <code>[S1]</code> citation validation, strict out-of-scope refusal policy, and real-time latency telemetry.</li>
-        <li><b>Measured Quality:</b> <b>85.67% Recall@5</b>, <b>90.0% out-of-scope refusal</b>, deterministic <code>T=0.0</code> outputs, and <b>sub-1s</b> local GPU latency.</li>
-      </ul>
-      <code>LangChain</code> <code>ChromaDB</code> <code>BGE</code> <code>Ollama</code> <code>FastAPI</code> <code>Streamlit</code> <code>Docker</code>
-    </td>
-  </tr>
-</table>
-
----
-
-### Production AI Engineering Track
-
-Hands-on systems architecture & lab implementations covering the full lifecycle of enterprise AI platforms:
-
-| Engineering Pillar | Core Topics Implemented |
-| :--- | :--- |
-| **Data, Lakehouse & Memory** | CDC streaming, Medallion Lakehouse (Delta/MinIO), ODCS data contracts & lineage, Vector & Feature Memory |
-| **Inference & Model Serving** | Cloud AI deployment, GPU platform sizing, KV-cache & prompt ordering, quantization quality gates, open-loop latency knee |
-| **Agent Protocols & Security** | ReAct & tool-calling loops, Guardrails & HITL, MCP & A2A gateways, container sandboxing & OPA policy enforcement |
-| **Evaluation, SRE & FinOps** | Failure analysis & eval harnesses, AI SRE SLOs, LLMOps/AgentOps release observability, FinOps & agent unit economics |
+A 28-day hands-on track covering data pipelines, model serving, agent security, evaluation, SRE, and FinOps.
 
 <details>
-<summary><b>Explore the 20+ public architecture lab repositories</b></summary>
+<summary>Browse 18 public lab repositories</summary>
 <br />
 
 - **Data & Lakehouse:** [Data Ingestion](https://github.com/nguyenvannhi242/K5-L3A-DAY06-NguyenVanNhi-2A202603697-DataIngestion) · [Data Pipelines](https://github.com/nguyenvannhi242/K5-L3L4-Track2-DAY18-NguyenVanNhi-2A202603697-Data-Pipelines) · [Lakehouse AI Data](https://github.com/nguyenvannhi242/K5-L3L4-Track2-DAY19-NguyenVanNhi-2A202603697-Lakehouse-AI-Data) · [Quality & Governance](https://github.com/nguyenvannhi242/K5-L3L4-Track2-DAY20-NguyenVanNhi-2A202603697-Quality-Governance) · [Vector & Feature Memory](https://github.com/nguyenvannhi242/K5-L3L4-Track2-DAY21-NguyenVanNhi-2A202603697-VectorFeatureMemory)
@@ -105,31 +32,9 @@ Hands-on systems architecture & lab implementations covering the full lifecycle 
 
 </details>
 
----
+### Stack
 
-### Core Technical Stack
-
-| Layer | Technologies |
-| :--- | :--- |
-| **LLM, Agents & ML** | `Python` · `PyTorch` · `Hugging Face` · `LangGraph` · `LangChain` · `LiteLLM` · `MCP` · `A2A` · `Ollama` · `LightGBM` · `SHAP` |
-| **Search, Vector & Data** | `Elasticsearch 8` · `Qdrant` · `ChromaDB` · `Apache Kafka (KRaft)` · `Debezium` · `Delta Lake` · `MinIO` · `Airflow` · `PostgreSQL` |
-| **Backend, Policy & Infra** | `FastAPI` · `Django` · `Docker / Compose` · `Celery` · `Redis` · `Open Policy Agent (OPA)` · `Linux / Shell` |
-| **Observability & SRE** | `Prometheus` · `Grafana` · `Langfuse` · `OpenTelemetry` · `GitHub Actions` |
-
----
-
-### Engineering Telemetry
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/metrics-light.svg" />
-    <img alt="GitHub Engineering Telemetry" src="./assets/metrics-dark.svg" width="100%" />
-  </picture>
-</div>
-
----
-
-<p align="center">
-  <sub>Open to <b>AI Engineer</b>, <b>LLM Systems</b>, and <b>MLOps / Production ML</b> collaborations · <a href="mailto:nguyenvannhi224@gmail.com">nguyenvannhi224@gmail.com</a></sub>
-</p>
+- **ML & LLM:** Python, PyTorch, Hugging Face, LangGraph, LangChain, LiteLLM, MCP/A2A, Ollama, LightGBM, SHAP
+- **Search & Data:** Elasticsearch, Qdrant, ChromaDB, Kafka, Debezium, Delta Lake, MinIO, Airflow, PostgreSQL
+- **Backend & Ops:** FastAPI, Django, Docker, Celery, Redis, Open Policy Agent
+- **Observability:** Prometheus, Grafana, Langfuse, OpenTelemetry
